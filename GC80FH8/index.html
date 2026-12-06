@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozhledna na Červeném vrchu – 3D model</title>
+<style>
+  :root { --bg:#eef3e6; --ink:#1d2a14; --accent:#2f6b2a; --line:#c7d3b8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:64rem; margin:0 auto; padding:1rem; }
+  h1 { font-size:clamp(1.4rem,4vw,2rem); margin:.5rem 0 .25rem; }
+  p { margin:.25rem 0 1rem; }
+  #viewer { position:relative; height:min(75vh,40rem); min-height:22rem; border:1px solid var(--line); border-radius:.5rem; overflow:hidden; background:linear-gradient(#cfe6f7,#f3f8ec); touch-action:none; }
+  #viewer canvas { display:block; width:100%; height:100%; }
+  #viewer:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.75rem 0; }
+  button { font:inherit; padding:.5rem .9rem; min-height:2.75rem; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:.4rem; cursor:pointer; }
+  button:hover { background:var(--accent); color:#fff; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #0b57d0; outline-offset:2px; }
+  label { display:inline-flex; align-items:center; gap:.4rem; min-height:2.75rem; margin-left:auto; }
+  input[type=checkbox] { width:1.25rem; height:1.25rem; }
+
+
+  #fallback { display:none; padding:2rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rozhledna na Červeném vrchu</h1>
+  <p>Virtuální kopie modelu rozhledničky, která už neexistuje. Otáčej ji tažením, přibližuj kolečkem myši nebo dvěma prsty.</p>
+
+  <div id="viewer" tabindex="0" role="img" aria-label="Interaktivní 3D model rozhledničky: žlutá věž s ochozem a domek na zelené desce"></div>
+  <div id="fallback">Prohlížeč nepodporuje WebGL, 3D model se nezobrazí. Podívej se na fotky níže.</div>
+
+  <div class="controls" role="group" aria-label="Pohledy na model">
+    <button type="button" data-view="front">Zepředu</button>
+    <button type="button" data-view="back">Zezadu</button>
+    <button type="button" data-view="left">Zleva</button>
+    <button type="button" data-view="right">Zprava</button>
+    <button type="button" data-view="top">Shora</button>
+    <label><input type="checkbox" id="rotate"> Automaticky otáčet</label>
+  </div>
+  <noscript><p>Pro 3D model je potřeba JavaScript.</p></noscript>
+</main>
+
+<script src="model.js" defer></script>
+</body>
+</html>
